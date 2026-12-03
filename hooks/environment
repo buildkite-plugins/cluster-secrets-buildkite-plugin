@@ -34,7 +34,7 @@ buildkite_agent_secret_get_with_retry() {
       return 0
     fi
 
-    if echo "$OUTPUT" | grep -qiE "(not found|unauthorized|forbidden|bad request)"; then
+    if grep -qiE "(not found|unauthorized|forbidden|bad request)" <<< "$OUTPUT"; then
       echo "$OUTPUT"
       return "$EXIT_CODE"
     fi
